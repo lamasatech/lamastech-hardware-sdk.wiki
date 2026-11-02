@@ -1,6 +1,9 @@
 ```kotlin
 fun getIOPortStatus(port: Int): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Read the status of a GPIO port.
 
 ---
@@ -8,6 +11,9 @@ Read the status of a GPIO port.
 ```kotlin
 fun getGpioDirection(gpioNumber: Int): Int
 ```
+
+**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+
 Get the direction of a GPIO pin.
 
 ---
@@ -15,6 +21,9 @@ Get the direction of a GPIO pin.
 ```kotlin
 fun setGpioDirection(port: Int, direction: Int, value: Int): Int
 ```
+
+**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+
 Set GPIO direction and value.
 
 ---
@@ -22,6 +31,9 @@ Set GPIO direction and value.
 ```kotlin
 fun setRelayIoMode(mode: Int, delay: Int): Int
 ```
+
+**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+
 Set relay I/O mode.
 
 | Parameter | Description |
@@ -36,6 +48,9 @@ fun getRelayIoMode(): Int
 fun setRelayIoValue(value: Int): Int
 fun getRelayIoValue(): Int
 ```
+
+**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+
 Get/set relay I/O state.
 
 ---
@@ -43,6 +58,9 @@ Get/set relay I/O state.
 ```kotlin
 fun applyOpenRelay(mode: ModeOptions, delaySec: Int)
 ```
+
+**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+
 Open relay (e.g. unlock a door) for a duration.
 
 | Parameter | Description |
@@ -55,4 +73,7 @@ Open relay (e.g. unlock a door) for a duration.
 ```kotlin
 fun applyCloseRelay(mode: ModeOptions)
 ```
+
+**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+
 Close relay (e.g. lock a door).

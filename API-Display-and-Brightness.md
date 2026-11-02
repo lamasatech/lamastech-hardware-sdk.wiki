@@ -1,6 +1,9 @@
 ```kotlin
 fun setBrightness(context: Context, brightness: Int)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set screen brightness.
 
 | Parameter | Description |
@@ -12,6 +15,9 @@ Set screen brightness.
 ```kotlin
 fun setLcdBrightness(screenId: Int, brightness: Int): Int
 ```
+
+**Supported on:** `RK3576` `S3568` · **Not supported:** `RK3566` `Zentron` `Zentron21`
+
 Set brightness per screen (dual-screen support).
 
 | Parameter | Description |
@@ -24,6 +30,9 @@ Set brightness per screen (dual-screen support).
 ```kotlin
 fun setLcdBackLight(brightness: Int): Int
 ```
+
+**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+
 Set primary screen backlight brightness.
 
 | Parameter | Description |
@@ -35,6 +44,9 @@ Set primary screen backlight brightness.
 ```kotlin
 fun setEDPBackLight(brightness: Int): Int
 ```
+
+**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+
 Set secondary screen (EDP) backlight brightness.
 
 | Parameter | Description |
@@ -46,6 +58,9 @@ Set secondary screen (EDP) backlight brightness.
 ```kotlin
 fun setRotation(rotationDegree: String?)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set screen rotation.
 
 | Parameter | Description |
@@ -57,6 +72,9 @@ Set screen rotation.
 ```kotlin
 fun setDisplayRotation(screenId: Int, degree: Int)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set rotation per screen.
 
 | Parameter | Description |
@@ -69,6 +87,9 @@ Set rotation per screen.
 ```kotlin
 fun getDisplayRotation(screenId: Int): Int
 ```
+
+**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+
 Get current rotation angle for a screen.
 
 | Return | Description |
@@ -80,6 +101,9 @@ Get current rotation angle for a screen.
 ```kotlin
 fun setLcdBackLightEnable(screenId: Int, enable: Boolean): Int
 ```
+
+**Supported on:** `RK3576` `S3568` · **Not supported:** `RK3566` `Zentron` `Zentron21`
+
 Turn screen backlight on or off.
 
 | Parameter | Description |
@@ -92,6 +116,9 @@ Turn screen backlight on or off.
 ```kotlin
 fun getLcdBackLightEnable(screenId: Int): Int
 ```
+
+**Supported on:** `RK3576` `S3568` · **Not supported:** `RK3566` `Zentron` `Zentron21`
+
 Get screen backlight status.
 
 | Return | Description |
@@ -103,6 +130,9 @@ Get screen backlight status.
 ```kotlin
 fun setTimeOut(timeout: Int, callback: (Result<Boolean>) -> Unit)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set screen timeout (auto-sleep).
 
 | Parameter | Description |

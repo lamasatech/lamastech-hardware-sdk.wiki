@@ -1,6 +1,9 @@
 ```kotlin
 fun setEthernetState(enable: Boolean)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Enable or disable the ethernet interface.
 
 ---
@@ -8,6 +11,9 @@ Enable or disable the ethernet interface.
 ```kotlin
 fun getEthernetState(): Boolean
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get ethernet state. Returns `true` = enabled.
 
 ---
@@ -15,6 +21,9 @@ Get ethernet state. Returns `true` = enabled.
 ```kotlin
 fun getEthIPAddress(): String?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get the current ethernet IP address.
 
 ---
@@ -22,6 +31,9 @@ Get the current ethernet IP address.
 ```kotlin
 fun getEthMacAddress(): String?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get the ethernet MAC address.
 
 ---
@@ -29,6 +41,9 @@ Get the ethernet MAC address.
 ```kotlin
 fun setEthIPAddress(mIpaddr: String?, mMask: String?, mGw: String?, mDns: String?)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set static ethernet IP configuration.
 
 | Parameter | Description |
@@ -43,4 +58,7 @@ Set static ethernet IP configuration.
 ```kotlin
 fun setTimeFromNetwork(autoTimeStatus: Boolean, context: Context?): Boolean
 ```
+
+**Supported on:** `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576` `RK3566`
+
 Enable or disable automatic time sync from network.

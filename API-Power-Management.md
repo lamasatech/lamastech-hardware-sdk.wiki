@@ -1,6 +1,9 @@
 ```kotlin
 fun reboot(context: Context): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Restart the device immediately.
 
 | Return | Description |
@@ -15,6 +18,9 @@ Restart the device immediately.
 ```kotlin
 fun getLastRebootAttempt(context: Context): String?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Report the most recent reboot attempt — which mechanism was used and its outcome. `null` if none has ever been made.
 
 ---
@@ -22,6 +28,9 @@ Report the most recent reboot attempt — which mechanism was used and its outco
 ```kotlin
 fun getLastRebootWasClean(context: Context): Boolean?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Report whether the reboot that preceded this boot ran cleanly. `true`/`false` once a reboot has been observed, `null` if none has been yet.
 
 ---
@@ -29,6 +38,9 @@ Report whether the reboot that preceded this boot ran cleanly. `true`/`false` on
 ```kotlin
 fun turnOff(context: Context): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Shut down the device.
 
 ---
@@ -37,6 +49,9 @@ Shut down the device.
 fun scheduleReboot(context: Context, delay: Long, slot: String = "default")
 fun scheduleReboot(context: Context, delay: Long, unit: TimeUnit, slot: String = "default")
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Schedule a reboot after a delay.
 
 | Parameter | Description |
@@ -50,6 +65,9 @@ Schedule a reboot after a delay.
 ```kotlin
 fun cancelScheduledReboot(context: Context, slot: String = "default")
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Cancel a previously scheduled reboot for `slot`.
 
 ---
@@ -57,6 +75,9 @@ Cancel a previously scheduled reboot for `slot`.
 ```kotlin
 fun getScheduledRebootRecord(context: Context, slot: String = "default"): ScheduledRebootRecord?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Look up the status of a scheduled reboot for `slot` — when it was scheduled, when it fired, and its outcome. `null` if nothing has ever been scheduled for that slot.
 
 ```kotlin
@@ -73,6 +94,9 @@ data class ScheduledRebootRecord(
 ```kotlin
 fun setTurnOffOnAlarm(offTime: String, onTime: String)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Arm a **one-shot** power off/on pair: fires once at the next occurrence of `offTime`/`onTime` and does not recur. For a recurring weekly schedule, use `setAutoPowerOnOff` below instead.
 
 | Parameter | Description |
@@ -95,6 +119,9 @@ fun setAutoPowerOnOff(
     offHour: Int, offMinute: Int
 )
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set scheduled power on/off with weekly recurrence.
 
 | Parameter | Description |
@@ -115,6 +142,9 @@ Set scheduled power on/off with weekly recurrence.
 ```kotlin
 fun getAutoPowerSchedule(): AutoPowerSchedule
 ```
+
+**Supported on:** `RK3566` `Zentron` `Zentron21` · **Not supported:** `RK3576` `S3568`
+
 Read back the power off/on pair the device currently has armed, as the device itself reports it — the counterpart to `setAutoPowerOnOff`. Use it to confirm a schedule actually took effect, to show an operator what is armed, or to detect that a schedule has lapsed. Throws `NotSupportedMethodException` on models where the armed schedule can't be read back.
 
 ```kotlin

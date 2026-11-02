@@ -1,6 +1,9 @@
 ```kotlin
 fun setDefaultLauncher(context: Context, packageName: String): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set an app as the default home launcher.
 
 ---
@@ -8,6 +11,9 @@ Set an app as the default home launcher.
 ```kotlin
 fun setDefaultLauncher(componentName: ComponentName): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Set a specific activity as the default home launcher.
 
 ---
@@ -15,6 +21,9 @@ Set a specific activity as the default home launcher.
 ```kotlin
 fun getDefaultLauncher(context: Context): String?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get the current default launcher package name.
 
 ---
@@ -22,6 +31,9 @@ Get the current default launcher package name.
 ```kotlin
 fun setSystemBootApp(packageName: String): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
+
 Set an app to auto-start on device boot.
 
 - If the app has no launcher icon, specify the class name: `com.example.app/.MainActivity`
@@ -31,6 +43,9 @@ Set an app to auto-start on device boot.
 ```kotlin
 fun getSystemBootApp(): String?
 ```
+
+**Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
+
 Get the current auto-start app package name.
 
 ---
@@ -38,6 +53,9 @@ Get the current auto-start app package name.
 ```kotlin
 fun setDaemonsActivity(packageName: String?, timeMillisecond: Long, broadcastEnable: Boolean)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
+
 Set up a daemon to keep an app alive (auto-restart if killed).
 
 | Parameter | Description |
@@ -51,4 +69,7 @@ Set up a daemon to keep an app alive (auto-restart if killed).
 ```kotlin
 fun getDaemonsActivity(): String?
 ```
+
+**Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
+
 Get the currently guarded app package name.

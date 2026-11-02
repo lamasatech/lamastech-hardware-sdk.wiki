@@ -1,6 +1,9 @@
 ```kotlin
 fun netGetCurrentNetType(): String?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get the current network connection type.
 
 | Return | Description |
@@ -15,6 +18,9 @@ Get the current network connection type.
 ```kotlin
 fun netGetMacAddress(type: String?): String?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get the MAC address of a network interface.
 
 | Parameter | Description |
@@ -26,6 +32,9 @@ Get the MAC address of a network interface.
 ```kotlin
 fun netSetNetWork(type: String?, enable: Boolean): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Enable or disable a network interface.
 
 | Parameter | Description |
@@ -38,6 +47,9 @@ Enable or disable a network interface.
 ```kotlin
 fun netGetNetWork(type: String?): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get network switch status. Returns `1` = open, `0` = closed.
 
 ---
@@ -45,6 +57,9 @@ Get network switch status. Returns `1` = open, `0` = closed.
 ```kotlin
 fun netSetNetWorkModel(type: String?, model: Int, ip: String?, gaw: String?, mask: String?, dns1: String?, dns2: String?): Int
 ```
+
+**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+
 Set network connection mode (static or dynamic).
 
 | Parameter | Description |
@@ -60,6 +75,9 @@ Set network connection mode (static or dynamic).
 ```kotlin
 fun netGetNetWorkModel(type: String?): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get network connection mode. Returns `0` = dynamic, `1` = static.
 
 ---
@@ -67,6 +85,9 @@ Get network connection mode. Returns `0` = dynamic, `1` = static.
 ```kotlin
 fun netGetWifiRssi(level: Int): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get WiFi signal strength level.
 
 | Parameter | Description |
@@ -78,6 +99,9 @@ Get WiFi signal strength level.
 ```kotlin
 fun netSetWifiAp(enable: Boolean): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Enable or disable WiFi hotspot.
 
 > WiFi hotspot and WiFi are mutually exclusive. Enabling hotspot will automatically turn off WiFi.
@@ -87,6 +111,9 @@ Enable or disable WiFi hotspot.
 ```kotlin
 fun netGetWifiAp(): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get WiFi hotspot status. Returns `1` = open, `0` = closed.
 
 ---
@@ -94,6 +121,9 @@ Get WiFi hotspot status. Returns `1` = open, `0` = closed.
 ```kotlin
 fun netSetWifiConnect(account: String?, pwd: String?, type: Int, mode: Int, info: NetworkInfo?): Int
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Connect to a WiFi network.
 
 | Parameter | Description |
@@ -109,6 +139,9 @@ Connect to a WiFi network.
 ```kotlin
 fun netGetNetWorkInf(type: String?): NetworkInfo?
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get current network information (IP, gateway, mask, DNS).
 
 ---
@@ -118,6 +151,11 @@ fun netGetImeiNumber(): String?
 fun netGetIccidNumber(): String?
 fun netGetImsiNumber(): String?
 ```
+
+`netGetImeiNumber`: **Supported on:** `RK3566` `S3568` · **Not supported:** `RK3576` `Zentron` `Zentron21`  
+`netGetIccidNumber`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`  
+`netGetImsiNumber`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get mobile network identifiers (IMEI, ICCID, IMSI).
 
 ---
@@ -125,6 +163,9 @@ Get mobile network identifiers (IMEI, ICCID, IMSI).
 ```kotlin
 fun setMobileDataEnabled(context: Context?, enabled: Boolean): Boolean
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Enable or disable mobile data.
 
 ---
@@ -132,6 +173,9 @@ Enable or disable mobile data.
 ```kotlin
 fun netSetNetworkProtect(enable: Boolean, type: Int, time: Long, ipInternet: String?, ipIntranet: String?, logPath: String?, reboot: Boolean): Int
 ```
+
+**Supported on:** `S3568` `Zentron21` · **Not supported:** `RK3576` `RK3566` `Zentron`
+
 Set up network guard/watchdog to automatically detect and repair network issues.
 
 | Parameter | Description |
@@ -149,6 +193,9 @@ Set up network guard/watchdog to automatically detect and repair network issues.
 ```kotlin
 fun netGetNetworkProtectEnable(): Int
 ```
+
+**Supported on:** `S3568` `Zentron21` · **Not supported:** `RK3576` `RK3566` `Zentron`
+
 Get network guard status. Returns `1` = enabled, `0` = disabled.
 
 ---
@@ -156,6 +203,9 @@ Get network guard status. Returns `1` = enabled, `0` = disabled.
 ```kotlin
 fun netGetNetworkProtectConfig(): List<String?>?
 ```
+
+**Supported on:** `S3568` `Zentron21` · **Not supported:** `RK3576` `RK3566` `Zentron`
+
 Get network guard config. The returned list depends on the model:
 
 - **S3568:** `[type, interval, external IP, internal IP, log path, reboot flag]`
@@ -166,6 +216,9 @@ Get network guard config. The returned list depends on the model:
 ```kotlin
 fun netSetNetworkPriority(types: Array<String?>?): Int
 ```
+
+**Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
+
 Set network priority (takes effect after reboot).
 
 | Parameter | Description |
@@ -177,6 +230,9 @@ Set network priority (takes effect after reboot).
 ```kotlin
 fun netGetNetworkPriority(): Array<String?>?
 ```
+
+**Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
+
 Get current network priority order.
 
 ---
@@ -184,6 +240,9 @@ Get current network priority order.
 ```kotlin
 fun netSetNetworkMultiEnable(enable: Boolean, callback: (Result<Int>) -> Unit)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Enable or disable multi-network coexistence (takes effect after reboot).
 
 > Use with network priority. Put the external network type first.
@@ -193,4 +252,7 @@ Enable or disable multi-network coexistence (takes effect after reboot).
 ```kotlin
 fun netGetNetworkMultiEnable(callback: (Result<Int>) -> Unit)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Get multi-network coexistence status.

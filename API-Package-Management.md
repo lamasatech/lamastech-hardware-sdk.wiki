@@ -1,6 +1,9 @@
 ```kotlin
 fun silentInstall(context: Context, path: String)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Install an APK silently.
 
 | Parameter | Description |
@@ -12,6 +15,9 @@ Install an APK silently.
 ```kotlin
 fun silentUninstall(packageId: String)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Uninstall an app silently.
 
 | Parameter | Description |
@@ -23,4 +29,7 @@ Uninstall an app silently.
 ```kotlin
 fun setAllowUninstall(allowed: Boolean)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Allow or block app uninstallation on the device. `false` for kiosk lockdown.

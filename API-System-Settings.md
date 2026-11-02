@@ -21,11 +21,16 @@ fun globalSettingGetInt(name: String?, callback: (Result<Int>) -> Unit)
 // Also available: PutLong, GetLong, PutString, GetString, PutFloat, GetFloat
 ```
 
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 ---
 
 ```kotlin
 fun grantAccessibilityPermission(componentName: String?, callback: (Result<Boolean>) -> Unit)
 ```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
 Grant accessibility permission to a service.
 
 | Parameter | Description |
