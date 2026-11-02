@@ -1,4 +1,4 @@
-All functions are called on the `Device` returned by `DeviceManager`. See [Getting Started](Getting-Started) for setup, and the [Support Matrix](Support-Matrix) for which models support each function.
+All functions are called on the `Device` returned by `DeviceManager`. See [Getting Started](Getting-Started) for setup. Each function lists the models that support it.
 
 | Category | Functions |
 |:--|:--:|

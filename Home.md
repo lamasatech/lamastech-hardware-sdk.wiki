@@ -6,8 +6,7 @@ Android SDK for controlling Lamasa kiosk hardware. Provides a unified API for de
 
 1. **[Getting Started](Getting-Started)**: add the AAR to your app and initialise `DeviceManager`.
 2. **[Supported Devices](Supported-Devices)**: check that your kiosk model is supported.
-3. **[Support Matrix](Support-Matrix)**: see which functions are available on each model.
-4. **[API Reference](API-Reference)**: browse every function by category.
+3. **[API Reference](API-Reference)**: browse every function by category. Each function lists the models that support it.
 
 ## Download
 

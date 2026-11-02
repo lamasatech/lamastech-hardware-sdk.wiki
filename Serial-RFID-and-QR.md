@@ -7,7 +7,7 @@ class SerialManager(context: Context? = null)
 ```
 Create one `SerialManager` per screen/session that needs scanning. Passing `context` (typically the ApplicationContext).
 
-Port and baud rate are auto-detected from the port the running device model declares (see [Supported Devices](Support-Matrix#supported-devices) on the Support Matrix page for which models declare which). If a model doesn't declare that capability and no config was given, the corresponding read/flow/callback simply never produces a value — **it does not throw**.
+Port and baud rate are auto-detected from the port the running device model declares (see [Supported Devices](Supported-Devices#rfid-and-qr-serial-ports) on the Supported Devices page for which models declare which). If a model doesn't declare that capability and no config was given, the corresponding read/flow/callback simply never produces a value — **it does not throw**.
 
 ---
 

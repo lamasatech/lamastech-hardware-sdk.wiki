@@ -3,7 +3,6 @@
 **Getting started**
 - [Getting Started](Getting-Started)
 - [Supported Devices](Supported-Devices)
-- [Support Matrix](Support-Matrix)
 
 **Reference**
 - [API Reference](API-Reference)
