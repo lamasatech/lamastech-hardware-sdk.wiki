@@ -167,3 +167,13 @@ data class AutoPowerSchedule(
 > repeat mask (`"HH:mm days=[0,1,2,3,4,5,6]"`, Sun=0). Treat them as text to display to an
 > operator, not as a format to parse — if you need to parse it, check the actual value returned on
 > your target model first.
+
+---
+
+```kotlin
+fun startWatching(context: Context)
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+Start listening for shutdown events so `getLastRebootWasClean` can tell a clean reboot from an unclean one. Call it once, as early as possible (for example in `Application.onCreate`), so reboots the SDK did not start are also reported correctly.

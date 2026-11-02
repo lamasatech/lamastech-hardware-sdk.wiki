@@ -256,3 +256,23 @@ fun netGetNetworkMultiEnable(callback: (Result<Int>) -> Unit)
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Get multi-network coexistence status.
+
+---
+
+```kotlin
+fun getNetworkStatus(context: Context): NetworkStatus
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+Get a full snapshot of the device's network state: interfaces, active connection, signal strength, proxy, and Wi-Fi, mobile and link details. Each field is read separately, so one unavailable value does not empty the whole result.
+
+---
+
+```kotlin
+fun getWifiInterface(context: Context?): WifiInfoData?
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+Get a snapshot of the current Wi-Fi connection: state, connected SSID, MAC and IP address, and connection ID. Returns `null` when the device does not expose this information.

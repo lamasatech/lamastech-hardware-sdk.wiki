@@ -22,6 +22,7 @@
   - [Diagnostics](API-Diagnostics)
   - [Firmware & System](API-Firmware-and-System)
   - [System Settings](API-System-Settings)
+  - [Wiegand](API-Wiegand)
 - [Serial (RFID & QR)](Serial-RFID-and-QR)
 
 **Help**

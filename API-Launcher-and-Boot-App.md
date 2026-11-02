@@ -62,7 +62,7 @@ Set up a daemon to keep an app alive (auto-restart if killed).
 |:--|:--|
 | packageName | Package name to guard. Use `/` to specify class: `com.example.app/.MainActivity` |
 | timeMillisecond | Interval to check and restart the app (in milliseconds) |
-| broadcastEnable | Whether to send a broadcast (`android.app.smdt.PROTECT_CHECK`) when the app exits |
+| broadcastEnable | Whether to send a broadcast when the app exits |
 
 ---
 
