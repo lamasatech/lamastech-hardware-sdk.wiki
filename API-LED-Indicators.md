@@ -12,6 +12,8 @@ fun toggleWhiteLight(value: Int): Int
 
 Toggle individual LED lights. `1` = on, `0` = off.
 
+> **Deprecated:** still works, but use `setLightChannel(color, on)` instead.
+
 ---
 
 ```kotlin
@@ -23,6 +25,8 @@ fun turnOnWhiteLight()
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Turn on a specific LED color.
+
+> **Deprecated:** still works, but use `turnOnLight(color)` instead.
 
 ---
 
@@ -44,6 +48,8 @@ fun turnOffRedGreenLight()
 
 Turn off red and green lights only.
 
+> **Deprecated:** still works, but use `setLightChannel(color, false)` for `RED` and `GREEN` instead.
+
 ---
 
 ```kotlin
@@ -53,6 +59,8 @@ fun isSupportRed(): Boolean
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Check if the red LED is supported by the device firmware.
+
+> **Deprecated:** still works, but use `getSupportedLightColors()` instead.
 
 ---
 
