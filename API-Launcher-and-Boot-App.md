@@ -78,7 +78,7 @@ Check for `< 0` to detect a failure. Don't call it on the main thread: it can bl
 fun getDaemonsActivity(): String?
 ```
 
-**Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
+**Supported on:** `RK3576` `S3568` · **Not supported:** `RK3566` `Zentron` `Zentron21`
 
 Get the currently guarded app package name.
 

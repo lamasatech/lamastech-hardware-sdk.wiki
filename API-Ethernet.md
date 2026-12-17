@@ -59,6 +59,6 @@ Set static ethernet IP configuration.
 fun setTimeFromNetwork(autoTimeStatus: Boolean, context: Context?): Boolean
 ```
 
-**Supported on:** `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576` `RK3566`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Enable or disable automatic time sync from network.

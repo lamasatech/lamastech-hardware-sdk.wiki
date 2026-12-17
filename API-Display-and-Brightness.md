@@ -43,7 +43,7 @@ fun setLcdBackLight(brightness: Int): Int
 
 **Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
 
-Set primary screen backlight brightness.
+Set primary screen backlight brightness. On `RK3566` this does nothing and returns `0`. Use `setBrightness` instead.
 
 | Parameter | Description |
 |:--|:--|
@@ -57,7 +57,7 @@ fun setEDPBackLight(brightness: Int): Int
 
 **Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
 
-Set secondary screen (EDP) backlight brightness.
+Set secondary screen (EDP) backlight brightness. On `RK3566` this does nothing and returns `0`.
 
 | Parameter | Description |
 |:--|:--|
@@ -112,9 +112,9 @@ Get current rotation angle for a screen.
 fun setLcdBackLightEnable(screenId: Int, enable: Boolean): Int
 ```
 
-**Supported on:** `RK3576` `S3568` · **Not supported:** `RK3566` `Zentron` `Zentron21`
+**Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
 
-Turn screen backlight on or off.
+Turn screen backlight on or off. On `RK3566` only the main screen (`0`) is supported.
 
 | Parameter | Description |
 |:--|:--|
@@ -127,9 +127,9 @@ Turn screen backlight on or off.
 fun getLcdBackLightEnable(screenId: Int): Int
 ```
 
-**Supported on:** `RK3576` `S3568` · **Not supported:** `RK3566` `Zentron` `Zentron21`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-Get screen backlight status.
+Get screen backlight status. On `RK3566`, `Zentron` and `Zentron21` only the main screen (`0`) is supported.
 
 | Return | Description |
 |:--|:--|

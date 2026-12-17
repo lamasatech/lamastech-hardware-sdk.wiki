@@ -8,7 +8,7 @@ fun toggleWhiteLight(value: Int): Int
 ```
 
 `toggleRedLight`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`  
-`toggleWhiteLight`: **Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+`toggleWhiteLight`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Toggle individual LED lights. `1` = on, `0` = off.
 

@@ -58,7 +58,7 @@ Get network switch status. Returns `1` = open, `0` = closed.
 fun netSetNetWorkModel(type: String?, model: Int, ip: String?, gaw: String?, mask: String?, dns1: String?, dns2: String?): Int
 ```
 
-**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Set network connection mode (static or dynamic).
 
@@ -152,11 +152,11 @@ fun netGetIccidNumber(): String?
 fun netGetImsiNumber(): String?
 ```
 
-`netGetImeiNumber`: **Supported on:** `RK3566` `S3568` · **Not supported:** `RK3576` `Zentron` `Zentron21`  
+`netGetImeiNumber`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`  
 `netGetIccidNumber`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`  
 `netGetImsiNumber`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-Get mobile network identifiers (IMEI, ICCID, IMSI).
+Get mobile network identifiers (IMEI, ICCID, IMSI). Returns `null` when the value can't be read.
 
 ---
 
@@ -246,9 +246,9 @@ Set network priority (takes effect after reboot).
 fun netGetNetworkPriority(): Array<String?>?
 ```
 
-**Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-Get current network priority order.
+Get current network priority order. Only `S3568` reads the configured order. The other models always return Android's default order: `eth0`, `wlan0`, `mobile`.
 
 ---
 

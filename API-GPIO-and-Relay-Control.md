@@ -12,7 +12,7 @@ Read the status of a GPIO port.
 fun getGpioDirection(gpioNumber: Int): Int
 ```
 
-**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Get the direction of a GPIO pin.
 
@@ -22,7 +22,7 @@ Get the direction of a GPIO pin.
 fun setGpioDirection(port: Int, direction: Int, value: Int): Int
 ```
 
-**Supported on:** `RK3576` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3566`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Set GPIO direction and value.
 
@@ -49,7 +49,8 @@ fun setRelayIoValue(value: Int): Int
 fun getRelayIoValue(): Int
 ```
 
-**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+`getRelayIoMode`: **Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`  
+`setRelayIoValue`, `getRelayIoValue`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Get/set relay I/O state.
 

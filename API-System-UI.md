@@ -12,9 +12,9 @@ Show or hide the status bar. `true` = show, `false` = hide.
 fun setStatusBarDrag(enable: Boolean): Int
 ```
 
-**Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-Enable or disable status bar pull-down. `true` = allow drag, `false` = disable.
+Enable or disable status bar pull-down. `true` = allow drag, `false` = disable. On `Zentron` and `Zentron21` this also blocks swiping in the navigation bar.
 
 ---
 

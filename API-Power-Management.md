@@ -143,7 +143,7 @@ Set scheduled power on/off with weekly recurrence.
 fun getAutoPowerSchedule(): AutoPowerSchedule
 ```
 
-**Supported on:** `RK3566` `Zentron` `Zentron21` · **Not supported:** `RK3576` `S3568`
+**Supported on:** `RK3576` `RK3566` `Zentron` `Zentron21` · **Not supported:** `S3568`
 
 Read back the power off/on pair the device currently has armed, as the device itself reports it — the counterpart to `setAutoPowerOnOff`. Use it to confirm a schedule actually took effect, to show an operator what is armed, or to detect that a schedule has lapsed. Throws `NotSupportedMethodException` on models where the armed schedule can't be read back.
 
