@@ -87,8 +87,6 @@ The generic counterpart to `rfidFlow`/`qrFlow` for an arbitrary serial device th
 
 ## RFID details and number helpers
 
-*From 0.3.0.*
-
 ```kotlin
 suspend fun readRfidScan(config: SerialPortConfig? = null, timeoutMs: Long = 10_000): RfidScan?
 fun rfidScanFlow(config: SerialPortConfig? = null): SharedFlow<RfidScan>

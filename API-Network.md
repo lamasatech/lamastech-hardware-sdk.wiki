@@ -219,7 +219,7 @@ fun readNetworkProtectPolicy(): NetworkProtectPolicy
 
 **Supported on:** `RK3576` `S3568` `Zentron21` · **Not supported:** `RK3566` `Zentron`
 
-*From 0.3.0.* Read the network guard settings back in the same form on every model. A `null` field could not be verified.
+Read the network guard settings back in the same form on every model. A `null` field could not be verified.
 
 The result has `enabled`, `type`, `time`, `ipInternet`, `ipIntranet`, `logPath` and `reboot`.
 

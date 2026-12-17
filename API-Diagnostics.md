@@ -118,7 +118,7 @@ fun getLastBootInfo(context: Context): LastBootInfo
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-*From 0.3.0.* Report when the kiosk last started and why. Covers every restart (power cut, power button, scheduled power-on, another app), not only the ones made through the SDK. It may take a few seconds, so call it off the main thread.
+Report when the kiosk last started and why. Covers every restart (power cut, power button, scheduled power-on, another app), not only the ones made through the SDK. It may take a few seconds, so call it off the main thread.
 
 | Field | Description |
 |:--|:--|

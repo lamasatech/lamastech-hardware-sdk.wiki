@@ -18,7 +18,7 @@ fun getBrightness(context: Context): Int
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-*From 0.3.0.* Read the main screen's brightness as a percentage, **0-100**. `setBrightness(context, getBrightness(context))` leaves the screen unchanged.
+Read the main screen's brightness as a percentage, **0-100**. `setBrightness(context, getBrightness(context))` leaves the screen unchanged.
 
 ---
 
@@ -158,7 +158,7 @@ fun getTimeOut(context: Context): Int
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
-*From 0.3.0.* Read the current screen timeout in milliseconds.
+Read the current screen timeout in milliseconds.
 
 | Return | Description |
 |:--|:--|
@@ -172,7 +172,7 @@ fun setScreenOutputs(lvds: Boolean, hdmi: Boolean, vp1: Boolean, autoRestoreSeco
 
 **Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
 
-*From 0.3.0.* Turn each display output on or off while the device stays awake and interactive, e.g. to hide the screen while a technician works remotely. A restart turns every output back on. Returns `0` on success, negative on failure.
+Turn each display output on or off while the device stays awake and interactive, e.g. to hide the screen while a technician works remotely. A restart turns every output back on. Returns `0` on success, negative on failure.
 
 | Parameter | Description |
 |:--|:--|
@@ -197,7 +197,7 @@ fun isScreenBlanked(output: ScreenOutput): Int
 
 **Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
 
-*From 0.3.0.* Check whether an output is currently turned off by `setScreenOutputs`. A screen that is off because of the normal screen timeout doesn't count.
+Check whether an output is currently turned off by `setScreenOutputs`. A screen that is off because of the normal screen timeout doesn't count.
 
 | Return | Description |
 |:--|:--|
