@@ -154,7 +154,7 @@ Dump the power manager's internal state (`dumpsys power`) to `filePath` — wake
 ---
 
 ```kotlin
-fun getPowerSupplyStatus(): String?
+fun getPowerSupplyStatus(context: Context): String?
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`

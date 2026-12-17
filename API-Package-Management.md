@@ -27,7 +27,7 @@ Uninstall an app silently.
 ---
 
 ```kotlin
-fun setAllowUninstall(allowed: Boolean)
+fun setAllowUninstall(context: Context, allowed: Boolean)
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`

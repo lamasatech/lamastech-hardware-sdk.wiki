@@ -19,7 +19,7 @@ Get ethernet state. Returns `true` = enabled.
 ---
 
 ```kotlin
-fun getEthIPAddress(): String?
+fun getEthIPAddress(context: Context): String?
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -29,7 +29,7 @@ Get the current ethernet IP address.
 ---
 
 ```kotlin
-fun getEthMacAddress(): String?
+fun getEthMacAddress(context: Context): String?
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`

@@ -1,5 +1,5 @@
 ```kotlin
-fun netGetCurrentNetType(): String?
+fun netGetCurrentNetType(context: Context): String?
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -16,7 +16,7 @@ Get the current network connection type.
 ---
 
 ```kotlin
-fun netGetMacAddress(type: String?): String?
+fun netGetMacAddress(context: Context, type: String?): String?
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -30,7 +30,7 @@ Get the MAC address of a network interface.
 ---
 
 ```kotlin
-fun netSetNetWork(type: String?, enable: Boolean): Int
+fun netSetNetWork(context: Context, type: String?, enable: Boolean): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -45,7 +45,7 @@ Enable or disable a network interface.
 ---
 
 ```kotlin
-fun netGetNetWork(type: String?): Int
+fun netGetNetWork(context: Context, type: String?): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -73,7 +73,7 @@ Set network connection mode (static or dynamic).
 ---
 
 ```kotlin
-fun netGetNetWorkModel(type: String?): Int
+fun netGetNetWorkModel(context: Context, type: String?): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -83,7 +83,7 @@ Get network connection mode. Returns `0` = dynamic, `1` = static.
 ---
 
 ```kotlin
-fun netGetWifiRssi(level: Int): Int
+fun netGetWifiRssi(context: Context, level: Int): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -97,7 +97,7 @@ Get WiFi signal strength level.
 ---
 
 ```kotlin
-fun netSetWifiAp(enable: Boolean): Int
+fun netSetWifiAp(context: Context, enable: Boolean): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -109,7 +109,7 @@ Enable or disable WiFi hotspot.
 ---
 
 ```kotlin
-fun netGetWifiAp(): Int
+fun netGetWifiAp(context: Context): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -119,7 +119,7 @@ Get WiFi hotspot status. Returns `1` = open, `0` = closed.
 ---
 
 ```kotlin
-fun netSetWifiConnect(account: String?, pwd: String?, type: Int, mode: Int, info: NetworkInfo?): Int
+fun netSetWifiConnect(context: Context, account: String?, pwd: String?, type: Int, mode: Int, info: NetworkInfo?): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -137,7 +137,7 @@ Connect to a WiFi network.
 ---
 
 ```kotlin
-fun netGetNetWorkInf(type: String?): NetworkInfo?
+fun netGetNetWorkInf(context: Context, type: String?): NetworkInfo?
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -147,9 +147,9 @@ Get current network information (IP, gateway, mask, DNS).
 ---
 
 ```kotlin
-fun netGetImeiNumber(): String?
-fun netGetIccidNumber(): String?
-fun netGetImsiNumber(): String?
+fun netGetImeiNumber(context: Context): String?
+fun netGetIccidNumber(context: Context): String?
+fun netGetImsiNumber(context: Context): String?
 ```
 
 `netGetImeiNumber`: **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`  
@@ -253,7 +253,7 @@ Get current network priority order. Only `S3568` reads the configured order. The
 ---
 
 ```kotlin
-fun netSetNetworkMultiEnable(enable: Boolean, callback: (Result<Int>) -> Unit)
+fun netSetNetworkMultiEnable(context: Context, enable: Boolean, callback: (Result<Int>) -> Unit)
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -265,7 +265,7 @@ Enable or disable multi-network coexistence (takes effect after reboot).
 ---
 
 ```kotlin
-fun netGetNetworkMultiEnable(callback: (Result<Int>) -> Unit)
+fun netGetNetworkMultiEnable(context: Context, callback: (Result<Int>) -> Unit)
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`

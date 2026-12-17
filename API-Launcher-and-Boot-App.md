@@ -9,7 +9,7 @@ Set an app as the default home launcher.
 ---
 
 ```kotlin
-fun setDefaultLauncher(componentName: ComponentName): Int
+fun setDefaultLauncher(context: Context, componentName: ComponentName): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`

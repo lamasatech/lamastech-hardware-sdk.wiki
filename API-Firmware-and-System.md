@@ -13,7 +13,7 @@ Start an OTA firmware update.
 ---
 
 ```kotlin
-fun setTimeZone(zone: String): Boolean
+fun setTimeZone(context: Context, zone: String): Boolean
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
