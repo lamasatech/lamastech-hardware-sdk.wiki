@@ -9,7 +9,7 @@ Restart the device immediately.
 | Return | Description |
 |:--|:--|
 | `0` | A reboot mechanism was accepted. This does not guarantee the device will actually restart — no call can promise that, since a successful reboot kills the process before it can report anything. Use `getLastRebootAttempt`/`getLastRebootWasClean` after the fact to check. |
-| `-1` | No mechanism could be issued at all (e.g. no root available, no vendor service present). |
+| `-1` | No mechanism could be issued at all (e.g. no root available, no system service present). |
 
 > **Note:** return values are now uniform across all models. If your code checks for `== 1` on some models, update it to check for `== 0`.
 

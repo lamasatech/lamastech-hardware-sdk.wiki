@@ -13,6 +13,16 @@ Set screen brightness.
 ---
 
 ```kotlin
+fun getBrightness(context: Context): Int
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+*From 0.3.0.* Read the main screen's brightness as a percentage, **0-100**. `setBrightness(context, getBrightness(context))` leaves the screen unchanged.
+
+---
+
+```kotlin
 fun setLcdBrightness(screenId: Int, brightness: Int): Int
 ```
 
@@ -139,3 +149,56 @@ Set screen timeout (auto-sleep).
 |:--|:--|
 | timeout | Value in milliseconds (e.g. `60000` = 1 minute). `0` = never sleep |
 | callback | Result callback |
+
+---
+
+```kotlin
+fun getTimeOut(context: Context): Int
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+*From 0.3.0.* Read the current screen timeout in milliseconds.
+
+| Return | Description |
+|:--|:--|
+| Int | Timeout in milliseconds. `Int.MAX_VALUE` = never, `-1` = can't be read |
+
+---
+
+```kotlin
+fun setScreenOutputs(lvds: Boolean, hdmi: Boolean, vp1: Boolean, autoRestoreSeconds: Int): Int
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
+
+*From 0.3.0.* Turn each display output on or off while the device stays awake and interactive, e.g. to hide the screen while a technician works remotely. A restart turns every output back on. Returns `0` on success, negative on failure.
+
+| Parameter | Description |
+|:--|:--|
+| lvds | Main LVDS/eDP panel: `true` = on, `false` = off |
+| hdmi | HDMI output: `true` = on, `false` = off |
+| vp1 | Secondary screen: `true` = on, `false` = off |
+| autoRestoreSeconds | When any output is turned off, turn all of them back on after this many seconds. `0` = no timer (not recommended in production) |
+
+```kotlin
+// Turn every screen off for up to 5 minutes
+device.setScreenOutputs(lvds = false, hdmi = false, vp1 = false, autoRestoreSeconds = 300)
+
+// Turn them back on early
+device.setScreenOutputs(lvds = true, hdmi = true, vp1 = true, autoRestoreSeconds = 0)
+```
+
+---
+
+```kotlin
+fun isScreenBlanked(output: ScreenOutput): Int
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
+
+*From 0.3.0.* Check whether an output is currently turned off by `setScreenOutputs`. A screen that is off because of the normal screen timeout doesn't count.
+
+| Return | Description |
+|:--|:--|
+| Int | `1`: turned off, `0`: on, negative: error |

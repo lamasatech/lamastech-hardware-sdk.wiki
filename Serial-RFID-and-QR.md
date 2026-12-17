@@ -85,6 +85,39 @@ The generic counterpart to `rfidFlow`/`qrFlow` for an arbitrary serial device th
 
 ---
 
+## RFID details and number helpers
+
+*From 0.3.0.*
+
+```kotlin
+suspend fun readRfidScan(config: SerialPortConfig? = null, timeoutMs: Long = 10_000): RfidScan?
+fun rfidScanFlow(config: SerialPortConfig? = null): SharedFlow<RfidScan>
+fun setRfidScanCallback(config: SerialPortConfig? = null, watchScope: CoroutineScope? = null, callback: RfidScanCallback?)
+```
+`readRfid()`, `rfidFlow()` and `setRfidCallback()` still return the card ID as a hex string. Each of these does the same read and returns an `RfidScan` with more detail:
+
+```kotlin
+val scan = serialManager.readRfidScan()
+scan?.uid        // "41257ED5", the same string readRfid() returns
+scan?.rawHex     // every byte the reader sent for this read
+scan?.port       // "/dev/ttyS3"
+```
+
+**Number helpers.** The same card can be printed or stored as different numbers. `RfidNumber` converts the SDK's hex ID:
+
+| Function | Example |
+|:--|:--|
+| `toDecimal(hex)` | `41257ED5` → `1092976341` |
+| `toDecimal(hex, digits)` | `0A1B2C3D`, 10 → `0169552957` |
+| `fromDecimal(decimal)` | `1092976341` → `41257ED5` |
+| `reverseBytes(hex)` | `41257ED5` → `D57E2541` |
+| `padBytes(hex, bytes)` | `2AB3C4`, 4 → `002AB3C4` |
+| `toWiegand26(hex)` | `41257ED5` → facility 37, card 32469 (`037,32469`) |
+
+**Held cards repeat.** Some readers send a held card about once a second, and each repeat is a separate scan. The SDK doesn't filter them; apps that count taps should ignore the same ID seen again within a short window.
+
+---
+
 ## Recovery & health (advanced)
 
 For building your own diagnostics screen or isolating a specific failure mode.

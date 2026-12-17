@@ -98,7 +98,7 @@ Report every `ro.boottime.*` property — per-service `init` start timestamps fo
 
 | Return | Description |
 |:--|:--|
-| String? | Populated on Android 9+ builds with standard AOSP `init`; `null` on older or heavily-forked vendor `init` |
+| String? | Populated on Android 9+ builds with standard AOSP `init`; `null` on older or heavily customized `init` |
 
 ---
 
@@ -109,6 +109,23 @@ fun getLastBootReason(): String?
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Report why the last boot happened. Falls back to parsing the kernel's own restart-command log line when the platform's boot-reason property is unset.
+
+---
+
+```kotlin
+fun getLastBootInfo(context: Context): LastBootInfo
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+*From 0.3.0.* Report when the kiosk last started and why. Covers every restart (power cut, power button, scheduled power-on, another app), not only the ones made through the SDK. It may take a few seconds, so call it off the main thread.
+
+| Field | Description |
+|:--|:--|
+| bootTime | When the kiosk last started (epoch milliseconds). Save it and compare later to tell whether the kiosk has restarted |
+| reason | Android's reason for this boot, e.g. `reboot`, `shutdown`, `kernel_panic`. `null` if the device recorded none |
+| initiatedBySdk | `true` if the SDK's `reboot()` or `scheduleReboot()` caused it |
+| wasClean | Whether Android shut down properly before this boot. `null` if unknown |
 
 ---
 

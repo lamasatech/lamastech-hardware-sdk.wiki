@@ -73,3 +73,13 @@ fun getDaemonsActivity(): String?
 **Supported on:** `S3568` · **Not supported:** `RK3576` `RK3566` `Zentron` `Zentron21`
 
 Get the currently guarded app package name.
+
+---
+
+```kotlin
+fun isDaemonsActivityVerifiable(): Boolean
+```
+
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
+
+*From 0.3.0.* `true` when this model confirms `setDaemonsActivity` and reads the guarded app back. Use it to choose between the device's own daemon and your own watchdog. Currently `true` only on `S3568`.

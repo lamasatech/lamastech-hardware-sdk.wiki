@@ -3,12 +3,12 @@ Some functions are not available on every device model. These will throw `NotSup
 ```kotlin
 // Option 1: Check feature support
 if (Model.isSupportLed) {
-    device.turnOnGreenLight()
+    device.turnOnLight(LedColor.GREEN)
 }
 
 // Option 2: Catch the exception
 try {
-    device.toggleBlueLight(1)
+    device.setFanOnOff(1)
 } catch (e: NotSupportedMethodException) {
     Log.w("KioskSDK", "Not supported on this device")
 }
