@@ -32,7 +32,7 @@ Set GPIO direction and value.
 fun setRelayIoMode(mode: Int, delay: Int): Int
 ```
 
-**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Set relay I/O mode.
 
@@ -49,7 +49,7 @@ fun setRelayIoValue(value: Int): Int
 fun getRelayIoValue(): Int
 ```
 
-**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Get/set relay I/O state.
 
@@ -59,7 +59,7 @@ Get/set relay I/O state.
 fun applyOpenRelay(mode: ModeOptions, delaySec: Int)
 ```
 
-**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Open relay (e.g. unlock a door) for a duration.
 
@@ -74,6 +74,6 @@ Open relay (e.g. unlock a door) for a duration.
 fun applyCloseRelay(mode: ModeOptions)
 ```
 
-**Supported on:** `RK3566` `S3568` `Zentron` `Zentron21` · **Not supported:** `RK3576`
+**Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
 
 Close relay (e.g. lock a door).

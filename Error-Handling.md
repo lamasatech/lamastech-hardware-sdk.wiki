@@ -23,7 +23,7 @@ Functions that return `Int` use these standard error codes:
 | Code | Name | Description |
 |:--|:--|:--|
 | `0` | RET_API_OK | Success |
-| `-1` | RET_API_ERR_NG | Not supported |
+| `-1` | RET_API_ERR_NG | Failure / not supported |
 | `-2` | RET_API_ERR_PARA | Wrong parameter |
 | `-3` | RET_API_ERR_FILE_EXISTS | File does not exist |
 | `-4` | RET_API_ERR_PERMISSION_DENIED | Permission denied |

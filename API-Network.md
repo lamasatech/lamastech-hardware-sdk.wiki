@@ -174,7 +174,7 @@ Enable or disable mobile data.
 fun netSetNetworkProtect(enable: Boolean, type: Int, time: Long, ipInternet: String?, ipIntranet: String?, logPath: String?, reboot: Boolean): Int
 ```
 
-**Supported on:** `S3568` `Zentron21` · **Not supported:** `RK3576` `RK3566` `Zentron`
+**Supported on:** `RK3576` `S3568` `Zentron21` · **Not supported:** `RK3566` `Zentron`
 
 Set up network guard/watchdog to automatically detect and repair network issues.
 
@@ -188,13 +188,15 @@ Set up network guard/watchdog to automatically detect and repair network issues.
 | logPath | Log file path |
 | reboot | `true`: restart device on repair failure, `false`: enter sleep mode |
 
+On **RK3576**, `ipIntranet`, `logPath` and `reboot` are ignored.
+
 ---
 
 ```kotlin
 fun netGetNetworkProtectEnable(): Int
 ```
 
-**Supported on:** `S3568` `Zentron21` · **Not supported:** `RK3576` `RK3566` `Zentron`
+**Supported on:** `RK3576` `S3568` `Zentron21` · **Not supported:** `RK3566` `Zentron`
 
 Get network guard status. Returns `1` = enabled, `0` = disabled.
 
@@ -204,12 +206,13 @@ Get network guard status. Returns `1` = enabled, `0` = disabled.
 fun netGetNetworkProtectConfig(): List<String?>?
 ```
 
-**Supported on:** `S3568` `Zentron21` · **Not supported:** `RK3576` `RK3566` `Zentron`
+**Supported on:** `RK3576` `S3568` `Zentron21` · **Not supported:** `RK3566` `Zentron`
 
 Get network guard config. The returned list depends on the model:
 
 - **S3568:** `[type, interval, external IP, internal IP, log path, reboot flag]`
 - **Zentron21:** `[enabled, type, interval (minutes), external IP, internal IP, log path, reboot flag, last status code, check count, repaired count, failed count, status text]`
+- **RK3576:** the same 12 positions as Zentron21. Only `enabled`, `type`, `interval (minutes)` and `external IP` hold values; the reboot flag is always `0` and the rest are `null`.
 
 ---
 

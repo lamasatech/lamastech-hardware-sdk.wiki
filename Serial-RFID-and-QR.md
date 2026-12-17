@@ -5,7 +5,7 @@
 ```kotlin
 class SerialManager(context: Context? = null)
 ```
-Create one `SerialManager` per screen/session that needs scanning. Passing `context` (typically the ApplicationContext).
+Create one `SerialManager` per screen/session that needs scanning. Pass `context` (typically the ApplicationContext); recovery and health checks need it.
 
 Port and baud rate are auto-detected from the port the running device model declares (see [Supported Devices](Supported-Devices#rfid-and-qr-serial-ports) on the Supported Devices page for which models declare which). If a model doesn't declare that capability and no config was given, the corresponding read/flow/callback simply never produces a value — **it does not throw**.
 
@@ -37,11 +37,8 @@ lifecycleScope.launch {
 > uppercase hex string** (e.g. `044C5331`, `536B652D020001`), most-significant-byte first. Convert it to
 > decimal or any other format on your side if you need it, and store it as a **string**, not an integer.
 >
-> Serial readers report the UID byte-exact, so leading `00` bytes are preserved (`002AB3C4`). Some units
-> use a **keyboard/ASCII reader that emits the UID as a decimal number** — that reader discards
-> leading-zero bytes before the SDK sees them, so the same card can come back **without** its leading
-> zeros (`2AB3C4`) on those units. Real UIDs are only 4 or 7 bytes, so if you need byte-exact matching
-> across a mixed fleet, **left-pad the hex to 8 or 14 characters** on your side.
+> Leading zeros can be missing on some units. If you need byte-exact matching, **left-pad the hex to the
+> card's full length**: 8 hex characters for 4-byte cards, 14 for 7-byte cards.
 
 ---
 

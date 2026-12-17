@@ -8,7 +8,7 @@ Set screen brightness.
 
 | Parameter | Description |
 |:--|:--|
-| brightness | Brightness value. Range depends on device: some models accept **0-100**, others accept **0-255**. Higher value = brighter. |
+| brightness | Brightness as a percentage, **0-100** on every model. Higher value = brighter. |
 
 ---
 
@@ -138,7 +138,7 @@ Get screen backlight status.
 ---
 
 ```kotlin
-fun setTimeOut(timeout: Int, callback: (Result<Boolean>) -> Unit)
+fun setTimeOut(context: Context, timeout: Int, callback: (Result<Boolean>) -> Unit)
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` `Zentron` `Zentron21`
@@ -147,8 +147,10 @@ Set screen timeout (auto-sleep).
 
 | Parameter | Description |
 |:--|:--|
-| timeout | Value in milliseconds (e.g. `60000` = 1 minute). `0` = never sleep |
-| callback | Result callback |
+| timeout | Value in milliseconds (e.g. `60000` = 1 minute). `0` or less = never sleep. Values above 30 minutes are capped at 30 minutes |
+| callback | `Success` once the new timeout is confirmed, otherwise `Failure` |
+
+Any timeout other than never also turns off Android's "Stay awake while charging" option, because the screen would otherwise stay on. The callback gets `Failure` if that option stays on.
 
 ---
 

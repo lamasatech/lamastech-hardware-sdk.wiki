@@ -51,7 +51,7 @@ Get the current auto-start app package name.
 ---
 
 ```kotlin
-fun setDaemonsActivity(packageName: String?, timeMillisecond: Long, broadcastEnable: Boolean)
+fun setDaemonsActivity(packageName: String?, timeMillisecond: Long, broadcastEnable: Boolean): Int
 ```
 
 **Supported on:** `RK3576` `RK3566` `S3568` · **Not supported:** `Zentron` `Zentron21`
@@ -63,6 +63,14 @@ Set up a daemon to keep an app alive (auto-restart if killed).
 | packageName | Package name to guard. Use `/` to specify class: `com.example.app/.MainActivity` |
 | timeMillisecond | Interval to check and restart the app (in milliseconds) |
 | broadcastEnable | Whether to send a broadcast when the app exits |
+
+| Returns | Meaning |
+|:--|:--|
+| `0` | Success, confirmed by the device (`S3568` only) |
+| `1` | Request sent, but this model can't confirm it (`RK3566`, `RK3576`) |
+| Negative, e.g. `-1` | Failure |
+
+Check for `< 0` to detect a failure. Don't call it on the main thread: it can block for about a second.
 
 ---
 
